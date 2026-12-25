@@ -272,7 +272,17 @@ function ozetEkraniniGoster() {
 }
 
 async function bildirimGonder() {
-  if (!bildirimUcu) return;
+  const feedback = document.getElementById("mail-feedback");
+  const status = document.getElementById("mail-status");
+  const retry = document.getElementById("mail-retry");
+  feedback.hidden = true;
+  retry.hidden = true;
+  retry.disabled = true;
+  if (!bildirimUcu) {
+    status.textContent = "E-posta bildirimi ayarlı değil.";
+    retry.disabled = false;
+    return;
+  }
   const [yil, ay, gun] = plan.tarih.split("-").map(Number);
   const tarih = tarihFormat.format(new Date(yil, ay - 1, gun));
   const saat = saatFormat.format(new Date(`2020-01-01T${plan.saat}:00+03:00`));
@@ -284,18 +294,30 @@ async function bildirimGonder() {
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
         _subject: "OneMoreCoffee — yeni bir kahve planı ☕",
-        ad: "OneMoreCoffee",
-        plan: icerik
+        name: "OneMoreCoffee",
+        message: icerik
       })
     });
-    const sonuc = await yanit.json();
+    const govde = await yanit.text();
+    let sonuc;
+    try {
+      sonuc = JSON.parse(govde);
+    } catch {
+      throw new Error(`FormSubmit JSON yanıtı vermedi (HTTP ${yanit.status}).`);
+    }
     if (!yanit.ok || String(sonuc.success).toLowerCase() !== "true") {
-      throw new Error(sonuc.message || "Bildirim gönderilemedi.");
+      throw new Error(sonuc.message || `HTTP ${yanit.status}`);
     }
   } catch (hata) {
     console.error("Kahve planı e-postası gönderilemedi.", hata);
+    feedback.hidden = false;
+    status.textContent = "E-posta bildirimi gönderilemedi. Birazdan yeniden deneyebilirsin.";
+    retry.hidden = false;
+    retry.disabled = false;
   }
 }
+
+document.getElementById("mail-retry").addEventListener("click", bildirimGonder);
 
 function escapeHtml(deger) {
   return deger.replace(/[&<>"']/g, (karakter) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[karakter]);
