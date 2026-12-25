@@ -10,3 +10,4 @@ body.evet-ekrani-kapladi #yes-button{position:fixed;inset:0;width:100vw;height:1
 
 .mail-sink{display:none}
  .mail-feedback{margin-top:18px;padding-top:13px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.mail-feedback p{margin:0}.mail-feedback[hidden]{display:none}.mail-feedback #mail-retry{margin-top:8px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+body.evet-ekrani-kapladi #yes-button{align-items:center;justify-content:center;text-align:center;padding:24px}body.evet-ekrani-kapladi #yes-button span:first-child{display:block;visibility:visible;opacity:1;position:relative;z-index:1;line-height:1.2}
