@@ -22,6 +22,7 @@ const mekanSecenekleri = [
 const ekranlar = [...document.querySelectorAll(".screen")];
 const plan = { tarih: "", saat: "", mekan: "", mekanIndeksi: -1, ozelMekan: "" };
 const bildirimUcu = "dd88a48a1f715bd62fbdb1c68f8daec0";
+const sonTarih = "2027-12-31";
 let aksilikSirasi = 0;
 let hayirSayisi = 0;
 let planAdimi = 0;
@@ -171,7 +172,7 @@ function planlamaEkraniniGoster() {
   const icerik = document.getElementById("planner-content");
   if (planAdimi === 0) {
     icerik.innerHTML = `<h2 id="step-title">${basliklar[0]}</h2><p class="step-subtitle">${altMetinler[0]}</p>
-      <label class="field-wrap"><span class="field-label">Buluşma günü</span><input class="date-field" id="date-input" type="date" min="${bugununTarihi()}" value="${plan.tarih}" required></label>
+      <label class="field-wrap"><span class="field-label">Buluşma günü</span><input class="date-field" id="date-input" type="date" min="${bugununTarihi()}" max="${sonTarih}" value="${plan.tarih}" required></label>
       ${adimDugmeleri("İleri", "date")}`;
   } else if (planAdimi === 1) {
     icerik.innerHTML = `<h2 id="step-title">${basliklar[1]}</h2><p class="step-subtitle">${altMetinler[1]}</p>
@@ -207,8 +208,8 @@ function planlamaEkraniniGoster() {
     if (planAdimi === 0) {
       const tarih = document.getElementById("date-input");
       tarih.setCustomValidity("");
-      if (!tarih.value || tarih.value < bugununTarihi()) {
-        tarih.setCustomValidity("Lütfen bugüne eşit ya da daha ileri bir tarih seç.");
+      if (!tarih.value || tarih.value < bugununTarihi() || tarih.value > sonTarih) {
+        tarih.setCustomValidity(`Lütfen bugünden ${sonTarih.slice(0, 4)} yılının sonuna kadar bir tarih seç.`);
         tarih.reportValidity();
         return;
       }
