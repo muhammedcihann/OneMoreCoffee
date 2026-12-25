@@ -21,7 +21,7 @@ const mekanSecenekleri = [
 
 const ekranlar = [...document.querySelectorAll(".screen")];
 const plan = { tarih: "", saat: "", mekan: "", mekanIndeksi: -1, ozelMekan: "" };
-const bildirimUcu = "";
+const bildirimUcu = "dd88a48a1f715bd62fbdb1c68f8daec0";
 let aksilikSirasi = 0;
 let hayirSayisi = 0;
 let planAdimi = 0;
