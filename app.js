@@ -290,15 +290,17 @@ async function bildirimGonder() {
   try {
     const yanit = await fetch(`https://formsubmit.co/ajax/${bildirimUcu}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
+      headers: { Accept: "application/json" },
+      body: new URLSearchParams({
         _subject: "OneMoreCoffee — yeni bir kahve planı ☕",
         ad: "OneMoreCoffee",
         plan: icerik
       })
     });
     const sonuc = await yanit.json();
-    if (!yanit.ok || !sonuc.success) throw new Error("Bildirim gönderilemedi.");
+    if (!yanit.ok || String(sonuc.success).toLowerCase() !== "true") {
+      throw new Error(sonuc.message || "Bildirim gönderilemedi.");
+    }
   } catch (hata) {
     console.error("Kahve planı e-postası gönderilemedi.", hata);
   }
