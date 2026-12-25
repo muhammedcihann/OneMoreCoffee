@@ -282,6 +282,8 @@ function ozetEkraniniGoster() {
 
 async function bildirimGonder() {
   if (!bildirimUcu) return;
+  const tuzakAlan = document.getElementById("form-honey");
+  if (tuzakAlan?.value.trim()) return;
   const [yil, ay, gun] = plan.tarih.split("-").map(Number);
   const tarih = tarihFormat.format(new Date(yil, ay - 1, gun));
   const saat = saatFormat.format(new Date(`2020-01-01T${plan.saat}:00+03:00`));
@@ -294,7 +296,8 @@ async function bildirimGonder() {
       body: new URLSearchParams({
         _subject: "OneMoreCoffee — yeni bir kahve planı ☕",
         ad: "OneMoreCoffee",
-        plan: icerik
+        plan: icerik,
+        _honey: ""
       })
     });
     const sonuc = await yanit.json();
