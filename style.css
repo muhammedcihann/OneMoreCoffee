@@ -7,6 +7,6 @@ body.evet-ekrani-kapladi #yes-button{position:fixed;inset:0;width:100vw;height:1
 @media(max-height:700px) and (max-width:620px){.art-panel{height:176px;min-height:176px}.invite-copy{padding-top:16px;padding-bottom:15px}.invite-copy h1{font-size:44px}.planner-wrap{padding-top:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
-.spam-kapan{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 
 .mail-sink{display:none}
+ .mail-feedback{margin-top:18px;padding-top:13px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.mail-feedback p{margin:0}.mail-feedback[hidden]{display:none}.mail-feedback #mail-retry{margin-top:8px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
