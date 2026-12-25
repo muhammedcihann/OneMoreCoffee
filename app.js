@@ -58,7 +58,7 @@ function bugununTarihi() {
 function evetButonunuBuyut() {
   const button = document.getElementById("yes-button");
   hayirSayisi += 1;
-  if (hayirSayisi >= 6) {
+  if (hayirSayisi >= 3) {
     document.body.append(button);
     button.classList.add("evet-tam-ekran");
     document.body.classList.add("evet-ekrani-kapladi");
