@@ -25,7 +25,6 @@ const bildirimUcu = "dd88a48a1f715bd62fbdb1c68f8daec0";
 let aksilikSirasi = 0;
 let hayirSayisi = 0;
 let planAdimi = 0;
-let sonDokunma = 0;
 
 const tarihFormat = new Intl.DateTimeFormat("tr-TR", {
   weekday: "long", day: "numeric", month: "long", year: "numeric"
@@ -127,14 +126,7 @@ function hayirButonunuKacir(event) {
 }
 
 const hayirButonu = document.getElementById("no-button");
-hayirButonu.addEventListener("pointerdown", (event) => {
-  if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
-  event.preventDefault();
-  sonDokunma = Date.now();
-  hayirButonunuKacir(event);
-}, { passive: false });
 hayirButonu.addEventListener("click", (event) => {
-  if (Date.now() - sonDokunma < 800) return;
   event.preventDefault();
   const bounds = hayirButonu.getBoundingClientRect();
   hayirButonunuKacir({
