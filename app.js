@@ -126,20 +126,24 @@ function hayirButonunuKacir(event) {
 }
 
 const hayirButonu = document.getElementById("no-button");
+let sonDokunusKacisZamani = 0;
+
+function dokunustaKacir(event) {
+  const simdi = Date.now();
+  if (simdi - sonDokunusKacisZamani < 120) return;
+  sonDokunusKacisZamani = simdi;
+  hayirButonunuKacir(event);
+}
+
 hayirButonu.addEventListener("click", (event) => {
   event.preventDefault();
-  if (event.detail === 0) hayirButonunuKacir(event);
-});
-hayirButonu.addEventListener("keydown", (event) => {
-  if (event.key === "Enter" || event.key === " ") {
-    event.preventDefault();
-    const bounds = hayirButonu.getBoundingClientRect();
-    hayirButonunuKacir({
-      pointerType: "keyboard",
-      clientX: bounds.left + bounds.width / 2,
-      clientY: bounds.top + bounds.height / 2
-    });
-  }
+  if (Date.now() - sonDokunusKacisZamani < 700) return;
+  const bounds = hayirButonu.getBoundingClientRect();
+  hayirButonunuKacir({
+    pointerType: event.detail === 0 ? "keyboard" : "click",
+    clientX: event.clientX || bounds.left + bounds.width / 2,
+    clientY: event.clientY || bounds.top + bounds.height / 2
+  });
 });
 hayirButonu.addEventListener("pointerenter", (event) => {
   if (event.pointerType === "mouse") hayirButonunuKacir(event);
@@ -151,8 +155,18 @@ document.addEventListener("pointermove", (event) => {
   if (yakin) hayirButonunuKacir(event);
 }, { passive: true });
 document.getElementById("no-button").addEventListener("pointerdown", (event) => {
-  if (event.pointerType === "touch" || event.pointerType === "pen") hayirButonunuKacir(event);
+  if (event.pointerType === "touch" || event.pointerType === "pen") dokunustaKacir(event);
 });
+hayirButonu.addEventListener("touchstart", (event) => {
+  if (Date.now() - sonDokunusKacisZamani < 120) return;
+  const dokunus = event.changedTouches[0];
+  dokunustaKacir({
+    pointerType: "touch",
+    clientX: dokunus.clientX,
+    clientY: dokunus.clientY,
+    preventDefault: () => event.preventDefault()
+  });
+}, { passive: false });
 document.getElementById("yes-button").addEventListener("click", () => {
   ekraniGoster("screen-yes");
   konfetiGoster();
@@ -280,7 +294,7 @@ function ozetEkraniniGoster() {
     <div class="summary-row"><span class="summary-label">Mekân</span><span class="summary-value">${escapeHtml(plan.mekan)}</span></div>`;
 }
 
-function bildirimGonder() {
+async function bildirimGonder() {
   if (!bildirimUcu) return;
   const tuzakAlan = document.getElementById("form-honey");
   if (tuzakAlan?.value.trim()) return;
@@ -288,10 +302,25 @@ function bildirimGonder() {
   const tarih = tarihFormat.format(new Date(yil, ay - 1, gun));
   const saat = saatFormat.format(new Date(`2020-01-01T${plan.saat}:00+03:00`));
   const icerik = `Bir kahve planımız var! ☕\n\nTarih: ${tarih}\nSaat: ${saat}\nMekân: ${plan.mekan}`;
-  const form = document.getElementById("mail-form");
-  form.action = `https://formsubmit.co/${bildirimUcu}`;
-  form.elements.plan.value = icerik;
-  form.requestSubmit();
+
+  try {
+    const yanit = await fetch(`https://formsubmit.co/ajax/${bildirimUcu}`, {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: new URLSearchParams({
+        _subject: "OneMoreCoffee — yeni bir kahve planı ☕",
+        ad: "OneMoreCoffee",
+        plan: icerik,
+        _honey: ""
+      })
+    });
+    const sonuc = await yanit.json();
+    if (!yanit.ok || String(sonuc.success).toLowerCase() !== "true") {
+      throw new Error(sonuc.message || "Bildirim gönderilemedi.");
+    }
+  } catch (hata) {
+    console.error("Kahve planı e-postası gönderilemedi.", hata);
+  }
 }
 
 function escapeHtml(deger) {
