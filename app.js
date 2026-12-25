@@ -21,7 +21,7 @@ const mekanSecenekleri = [
 
 const ekranlar = [...document.querySelectorAll(".screen")];
 const plan = { tarih: "", saat: "", mekan: "", mekanIndeksi: -1, ozelMekan: "" };
-const bildirimUcu = "xayeha";
+const bildirimUcu = "dd88a48a1f715bd62fbdb1c68f8daec0";
 let aksilikSirasi = 0;
 let hayirSayisi = 0;
 let planAdimi = 0;
@@ -301,7 +301,7 @@ async function bildirimGonder() {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
-        subject: "OneMoreCoffee — yeni bir kahve planı ☕",
+        _subject: "OneMoreCoffee — yeni bir kahve planı ☕",
         name: "OneMoreCoffee",
         message: icerik
       })
@@ -326,10 +326,10 @@ async function bildirimGonder() {
     iframe.className = "mail-sink";
     const form = document.createElement("form");
     form.method = "POST";
-    form.action = `https://formsubmit.co/el/${bildirimUcu}`;
+    form.action = `https://formsubmit.co/${bildirimUcu}`;
     form.target = iframeAdi;
     for (const [ad, deger] of Object.entries({
-      subject: "OneMoreCoffee — yeni bir kahve planı ☕",
+      _subject: "OneMoreCoffee — yeni bir kahve planı ☕",
       name: "OneMoreCoffee",
       message: icerik
     })) {
