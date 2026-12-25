@@ -25,6 +25,7 @@ const bildirimUcu = "dd88a48a1f715bd62fbdb1c68f8daec0";
 let aksilikSirasi = 0;
 let hayirSayisi = 0;
 let planAdimi = 0;
+let sonDokunma = 0;
 
 const tarihFormat = new Intl.DateTimeFormat("tr-TR", {
   weekday: "long", day: "numeric", month: "long", year: "numeric"
@@ -126,7 +127,14 @@ function hayirButonunuKacir(event) {
 }
 
 const hayirButonu = document.getElementById("no-button");
+hayirButonu.addEventListener("pointerdown", (event) => {
+  if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
+  event.preventDefault();
+  sonDokunma = Date.now();
+  hayirButonunuKacir(event);
+}, { passive: false });
 hayirButonu.addEventListener("click", (event) => {
+  if (Date.now() - sonDokunma < 800) return;
   event.preventDefault();
   const bounds = hayirButonu.getBoundingClientRect();
   hayirButonunuKacir({
@@ -311,9 +319,32 @@ async function bildirimGonder() {
   } catch (hata) {
     console.error("Kahve planı e-postası gönderilemedi.", hata);
     feedback.hidden = false;
-    status.textContent = "E-posta bildirimi gönderilemedi. Birazdan yeniden deneyebilirsin.";
-    retry.hidden = false;
-    retry.disabled = false;
+    const iframeAdi = `mail-gonderim-${Date.now()}`;
+    const iframe = document.createElement("iframe");
+    iframe.name = iframeAdi;
+    iframe.title = "E-posta bildirim durumu";
+    iframe.className = "mail-sink";
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = `https://formsubmit.co/${bildirimUcu}`;
+    form.target = iframeAdi;
+    for (const [ad, deger] of Object.entries({
+      _subject: "OneMoreCoffee — yeni bir kahve planı ☕",
+      name: "OneMoreCoffee",
+      message: icerik
+    })) {
+      const alan = document.createElement("input");
+      alan.type = "hidden";
+      alan.name = ad;
+      alan.value = deger;
+      form.append(alan);
+    }
+    document.body.append(iframe, form);
+    form.submit();
+    form.remove();
+    window.setTimeout(() => iframe.remove(), 30000);
+    status.textContent = "E-posta isteği yeniden gönderildi. Gelen kutunu kontrol et.";
+    retry.hidden = true;
   }
 }
 
