@@ -126,18 +126,8 @@ function hayirButonunuKacir(event) {
 }
 
 const hayirButonu = document.getElementById("no-button");
-let sonDokunusKacisZamani = 0;
-
-function dokunustaKacir(event) {
-  const simdi = Date.now();
-  if (simdi - sonDokunusKacisZamani < 120) return;
-  sonDokunusKacisZamani = simdi;
-  hayirButonunuKacir(event);
-}
-
 hayirButonu.addEventListener("click", (event) => {
   event.preventDefault();
-  if (Date.now() - sonDokunusKacisZamani < 700) return;
   const bounds = hayirButonu.getBoundingClientRect();
   hayirButonunuKacir({
     pointerType: event.detail === 0 ? "keyboard" : "click",
@@ -154,19 +144,6 @@ document.addEventListener("pointermove", (event) => {
   const yakin = event.clientX >= rect.left - 12 && event.clientX <= rect.right + 12 && event.clientY >= rect.top - 12 && event.clientY <= rect.bottom + 12;
   if (yakin) hayirButonunuKacir(event);
 }, { passive: true });
-document.getElementById("no-button").addEventListener("pointerdown", (event) => {
-  if (event.pointerType === "touch" || event.pointerType === "pen") dokunustaKacir(event);
-});
-hayirButonu.addEventListener("touchstart", (event) => {
-  if (Date.now() - sonDokunusKacisZamani < 120) return;
-  const dokunus = event.changedTouches[0];
-  dokunustaKacir({
-    pointerType: "touch",
-    clientX: dokunus.clientX,
-    clientY: dokunus.clientY,
-    preventDefault: () => event.preventDefault()
-  });
-}, { passive: false });
 document.getElementById("yes-button").addEventListener("click", () => {
   ekraniGoster("screen-yes");
   konfetiGoster();
@@ -296,8 +273,6 @@ function ozetEkraniniGoster() {
 
 async function bildirimGonder() {
   if (!bildirimUcu) return;
-  const tuzakAlan = document.getElementById("form-honey");
-  if (tuzakAlan?.value.trim()) return;
   const [yil, ay, gun] = plan.tarih.split("-").map(Number);
   const tarih = tarihFormat.format(new Date(yil, ay - 1, gun));
   const saat = saatFormat.format(new Date(`2020-01-01T${plan.saat}:00+03:00`));
@@ -306,12 +281,11 @@ async function bildirimGonder() {
   try {
     const yanit = await fetch(`https://formsubmit.co/ajax/${bildirimUcu}`, {
       method: "POST",
-      headers: { Accept: "application/json" },
-      body: new URLSearchParams({
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
         _subject: "OneMoreCoffee — yeni bir kahve planı ☕",
         ad: "OneMoreCoffee",
-        plan: icerik,
-        _honey: ""
+        plan: icerik
       })
     });
     const sonuc = await yanit.json();
