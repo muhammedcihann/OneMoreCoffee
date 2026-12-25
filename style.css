@@ -8,3 +8,5 @@ body.evet-ekrani-kapladi #yes-button{position:fixed;inset:0;width:100vw;height:1
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
 .spam-kapan{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+
+.mail-sink{display:none}
