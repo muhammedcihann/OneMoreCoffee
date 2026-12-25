@@ -280,7 +280,7 @@ function ozetEkraniniGoster() {
     <div class="summary-row"><span class="summary-label">Mekân</span><span class="summary-value">${escapeHtml(plan.mekan)}</span></div>`;
 }
 
-async function bildirimGonder() {
+function bildirimGonder() {
   if (!bildirimUcu) return;
   const tuzakAlan = document.getElementById("form-honey");
   if (tuzakAlan?.value.trim()) return;
@@ -288,25 +288,10 @@ async function bildirimGonder() {
   const tarih = tarihFormat.format(new Date(yil, ay - 1, gun));
   const saat = saatFormat.format(new Date(`2020-01-01T${plan.saat}:00+03:00`));
   const icerik = `Bir kahve planımız var! ☕\n\nTarih: ${tarih}\nSaat: ${saat}\nMekân: ${plan.mekan}`;
-
-  try {
-    const yanit = await fetch(`https://formsubmit.co/ajax/${bildirimUcu}`, {
-      method: "POST",
-      headers: { Accept: "application/json" },
-      body: new URLSearchParams({
-        _subject: "OneMoreCoffee — yeni bir kahve planı ☕",
-        ad: "OneMoreCoffee",
-        plan: icerik,
-        _honey: ""
-      })
-    });
-    const sonuc = await yanit.json();
-    if (!yanit.ok || String(sonuc.success).toLowerCase() !== "true") {
-      throw new Error(sonuc.message || "Bildirim gönderilemedi.");
-    }
-  } catch (hata) {
-    console.error("Kahve planı e-postası gönderilemedi.", hata);
-  }
+  const form = document.getElementById("mail-form");
+  form.action = `https://formsubmit.co/${bildirimUcu}`;
+  form.elements.plan.value = icerik;
+  form.requestSubmit();
 }
 
 function escapeHtml(deger) {
