@@ -128,22 +128,8 @@ function hayirButonunuKacir(event) {
 const hayirButonu = document.getElementById("no-button");
 hayirButonu.addEventListener("click", (event) => {
   event.preventDefault();
-  const bounds = hayirButonu.getBoundingClientRect();
-  hayirButonunuKacir({
-    pointerType: event.detail === 0 ? "keyboard" : "click",
-    clientX: event.clientX || bounds.left + bounds.width / 2,
-    clientY: event.clientY || bounds.top + bounds.height / 2
-  });
+  aksilikGoster();
 });
-hayirButonu.addEventListener("pointerenter", (event) => {
-  if (event.pointerType === "mouse") hayirButonunuKacir(event);
-});
-document.addEventListener("pointermove", (event) => {
-  if (event.pointerType !== "mouse") return;
-  const rect = hayirButonu.getBoundingClientRect();
-  const yakin = event.clientX >= rect.left - 12 && event.clientX <= rect.right + 12 && event.clientY >= rect.top - 12 && event.clientY <= rect.bottom + 12;
-  if (yakin) hayirButonunuKacir(event);
-}, { passive: true });
 document.getElementById("yes-button").addEventListener("click", () => {
   ekraniGoster("screen-yes");
   konfetiGoster();
