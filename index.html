@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17232e">
+  <meta name="description" content="Bir kahve için küçük bir teklif ve güzel bir plan.">
+  <title>OneMoreCoffee — Bir kahveye ne dersin?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="hero.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="OneMoreCoffee ana sayfa"><span class="bean-mark" aria-hidden="true">◒</span> OneMoreCoffee</a>
+      <span class="top-note"><span class="live-dot"></span> Küçük bir teklif</span>
+    </header>
+
+    <section class="screen active" id="screen-invite" aria-labelledby="invite-title">
+      <div class="invite-board">
+        <div class="invite-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> KÜÇÜK BİR DAVET</p>
+          <h1 id="invite-title">Bir kahveye<br><em>ne dersin?</em></h1>
+          <div class="choice-row">
+            <button class="button button-primary" id="yes-button" type="button"><span>Evet, neden olmasın?</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+            <button class="button button-quiet" id="no-button" type="button">Hayır <span aria-hidden="true">↘</span></button>
+          </div>
+          <div class="nudge" id="nudge" aria-live="polite" aria-atomic="true" hidden>
+            <span class="nudge-icon" aria-hidden="true">☕</span>
+            <p id="nudge-message"></p>
+          </div>
+          <p class="soft-note" id="soft-note">Kahve molası için iyi bir bahane.</p>
+        </div>
+        <div class="art-panel" id="art-panel" aria-label="Kahve fincanı çizimi">
+          <svg class="hero-art" viewBox="0 0 1600 1000" role="img" aria-label="Koyu yeşil fonda büyük bir kahve fincanı">
+            <defs>
+              <linearGradient id="hero-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#33475a"/><stop offset="1" stop-color="#101923"/></linearGradient>
+              <linearGradient id="cup-glaze" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8f2e7"/><stop offset=".52" stop-color="#d6d4c4"/><stop offset="1" stop-color="#a5b19a"/></linearGradient>
+              <radialGradient id="orb"><stop stop-color="#a8b8c7"/><stop offset="1" stop-color="#62778b"/></radialGradient>
+              <filter id="soft-shadow" x="-.3" y="-.3" width="1.6" height="1.8"><feGaussianBlur stdDeviation="28"/></filter>
+            </defs>
+            <rect width="1600" height="1000" fill="url(#hero-bg)"/>
+            <path class="hero-sweep" d="M460 0h1140v1000H720C995 810 900 611 778 455 681 331 544 178 460 0z"/>
+            <circle cx="1126" cy="426" r="323" fill="url(#orb)"/>
+            <circle cx="1126" cy="426" r="365" fill="none" stroke="#d6e0e9" stroke-opacity=".24" stroke-width="1"/>
+            <ellipse cx="1116" cy="729" rx="333" ry="54" fill="#080e0b" opacity=".48" filter="url(#soft-shadow)"/>
+            <ellipse cx="1112" cy="704" rx="338" ry="56" fill="#eeeade"/>
+            <ellipse cx="1112" cy="694" rx="282" ry="35" fill="#b7beaa"/>
+            <path d="M1309 403h61c100 0 100 187 0 187h-93" fill="none" stroke="#dedfd0" stroke-width="42"/>
+            <path d="M1324 434h44c61 0 61 124 0 124h-58" fill="none" stroke="#637066" stroke-opacity=".45" stroke-width="4"/>
+            <path d="M846 335h474l-51 297c-8 49-45 82-94 82h-184c-49 0-86-33-94-82z" fill="url(#cup-glaze)"/>
+            <ellipse cx="1083" cy="339" rx="237" ry="42" fill="#e3e4d6"/>
+            <ellipse cx="1083" cy="337" rx="212" ry="29" fill="#594638"/>
+            <path d="M1034 338c18-23 52-31 76-13 21-17 50-13 66 5-20 25-52 39-82 34-23-4-43-13-60-26z" fill="none" stroke="#d7e0e8" stroke-width="5" stroke-linecap="round"/><path d="M1088 332c8 8 14 17 17 29m-38-15c8 2 15 7 21 14m42-25c-8 7-15 15-20 25" fill="none" stroke="#d7e0e8" stroke-width="4" stroke-linecap="round"/>
+            <path d="M877 383l31 205M1290 382l-32 207" fill="none" stroke="#fffdf5" stroke-opacity=".46" stroke-width="5"/>
+            <path d="M1005 233c-35-52 30-67-3-114M1092 217c-28-47 34-68 2-118M1174 231c-26-39 20-54 5-84" fill="none" stroke="#f1eee3" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/>
+            <path d="M1387 211v30m-15-15h30M765 650v22m-11-11h22M1441 591v18m-9-9h18" fill="none" stroke="#dce4ed" stroke-width="3"/>
+            <text x="1220" y="812" class="svg-note">GÜNÜN KAHVESİ · NO. 01</text>
+          </svg>
+          <span class="art-grain">KAVRUM / 04&nbsp;&nbsp; · &nbsp;&nbsp; 100% KAHVE</span>
+        </div>
+      </div>
+      <footer class="page-footer"><span>özenle, bir fincan kahve eşliğinde</span><span>İstanbul · herhangi bir gün</span></footer>
+    </section>
+
+    <section class="screen interlude" id="screen-yes" aria-labelledby="yes-title" aria-hidden="true">
+      <div class="celebrate-mark" aria-hidden="true"><span>☕</span><i>✦</i><b>✳</b></div>
+      <p class="eyebrow centered"><span class="eyebrow-line"></span> GÜZEL SEÇİM <span class="eyebrow-line"></span></p>
+      <h2 id="yes-title">İşte bu!</h2>
+      <p class="intro">Şimdi güzel bir plan yapalım.</p>
+      <button class="button button-primary continue-button" id="start-planning"><span>Planı yapalım</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+      <div class="confetti" aria-hidden="true"></div>
+    </section>
+
+    <section class="screen planner" id="screen-planner" aria-labelledby="step-title" aria-hidden="true">
+      <div class="planner-wrap">
+        <div class="planner-head">
+          <p class="eyebrow"><span class="eyebrow-line"></span> BİRLİKTE PLANLAYALIM</p>
+          <div class="step-track" aria-label="Planlama adımları"><span class="step-dot current"></span><span class="track-line"></span><span class="step-dot"></span><span class="track-line"></span><span class="step-dot"></span></div>
+        </div>
+        <div class="planner-content" id="planner-content"></div>
+      </div>
+      <footer class="page-footer"><span>acele yok, güzel bir plan yapıyoruz</span><button class="text-button" id="back-home">Başa dön</button></footer>
+    </section>
+
+    <section class="screen final-screen" id="screen-final" aria-labelledby="final-title" aria-hidden="true">
+      <div class="final-card">
+        <div class="final-icon" aria-hidden="true">☕</div>
+        <p class="eyebrow centered"><span class="eyebrow-line"></span> PLAN HAZIR <span class="eyebrow-line"></span></p>
+        <h2 id="final-title">Kahve planı tamam.</h2>
+        <p class="intro">Tarih, saat ve mekân belli. Kahve molası tamam.</p>
+        <div class="summary" id="summary"></div>
+      </div>
+      <footer class="page-footer"><span>OneMoreCoffee · küçük bir teklif, güzel bir plan</span></footer>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
