@@ -1,5 +1,5 @@
 const aksilikMesajlari = [
-  "Eyvah! Kahve makinesi bozuldu. Ama başka bir yerde içebiliriz, değil mi?",
+  "Evde kahve planı yattı. Dışarıda içelim mi?",
   "Garson yanlışlıkla iki kişilik masa ayırmış. Şimdi iptal mi edelim?",
   "Bugün hava kahve içmek için mükemmelmiş. Meteoroloji bile şaşırdı.",
   "Kahveler hazırlandı bile... Şimdi onları yalnız mı bırakacağız?",
